@@ -56,7 +56,8 @@ go run main.go
 
 4. Build executable (optional):
 ```bash
-go build -o goFinCalc main.go
+make build
+# Executable will be in Build/goFinCalc
 ```
 
 ## Usage
@@ -112,20 +113,22 @@ Where:
 
 ## Building for Different Platforms
 
-### Windows
+### Using Makefile (Recommended)
 ```bash
-GOOS=windows GOARCH=amd64 go build -o goFinCalc.exe main.go
+make build-windows  # Output: Build/goFinCalc.exe
+make build-macos    # Output: Build/goFinCalc-macos
+make build-linux    # Output: Build/goFinCalc-linux
+make build-all      # Build for all platforms
 ```
 
-### macOS
+### Manual Cross-Compilation
 ```bash
-GOOS=darwin GOARCH=amd64 go build -o goFinCalc main.go
+GOOS=windows GOARCH=amd64 go build -o Build/goFinCalc.exe main.go
+GOOS=darwin GOARCH=amd64 go build -o Build/goFinCalc-macos main.go  
+GOOS=linux GOARCH=amd64 go build -o Build/goFinCalc-linux main.go
 ```
 
-### Linux
-```bash
-GOOS=linux GOARCH=amd64 go build -o goFinCalc main.go
-```
+**Note:** All build outputs are placed in the `Build/` directory.
 
 ## Contributing
 
